@@ -24,6 +24,7 @@ Welcome to my **SDET Journey** repository. This repository documents a structure
   - [Practice 2: Mocha & Chai Testing](#practice-2-mocha--chai-testing)
   - [Practice 3: Basic CRUD (Node.js + Sequelize + MySQL)](#practice-3-basic-crud-nodejs--sequelize--mysql)
   - [Practice 4: Playwright UI Automation (POM)](#practice-4-playwright-ui-automation-pom)
+  - [Practice 5: K6 Performance Testing](#practice-5-k6-performance-testing)
   - [Theoretical Topics: SQA Foundations](#theoretical-topics-sqa-foundations)
 - [🛠️ Technology Stack](#️-technology-stack)
 - [🚀 Quick Start & How to Run](#-quick-start--how-to-run)
@@ -40,6 +41,7 @@ Welcome to my **SDET Journey** repository. This repository documents a structure
 - **API Automation & Scripting**: Designing chained REST API test suites in Postman using JavaScript (ES6+), dynamic environment variables, pre-request data generation, and Chai BDD assertion libraries.
 - **Headless Execution & Reporting**: Running automated test collections via Newman CLI and generating interactive HTML dashboards using `newman-reporter-htmlextra`.
 - **Security & Data Safety**: Managing sensitive tokens, credentials, and test run reports securely through Git exclusions (`.gitignore`) and repository directory guards (`.gitkeep`).
+- **Performance Testing & Load Engineering**: Designing and executing load, stress, spike, and soak tests using K6; defining SLAs, thresholds, and performance benchmarks; analyzing latency, throughput, and error rates under varying concurrency.
 
 ---
 
@@ -122,6 +124,9 @@ SDET-Journey/
 │   ├── playwright.config.ts
 │   ├── .gitignore
 │   └── package.json
+│
+├── practice5-k6/                                       # K6 Performance Testing
+│   └── ex1.js                                          # Initial K6 load test script
 │
 ├── Theoritical Topics/                                 # Core SQA Study Material
 │   ├── Chapter 1.pdf                                   # Fundamentals of Testing
@@ -235,6 +240,16 @@ End-to-end UI automation using **Playwright** with the **Page Object Model** pat
 
 ---
 
+### Practice 5: K6 Performance Testing
+📁 **Path**: [`practice5-k6/`](practice5-k6)
+
+Introduction to performance and load testing using **K6**:
+- **ex1.js**: Basic load test script performing 10 iterations of GET requests to a test API endpoint (`https://test-api.k6.io`) with configurable iterations and think time simulation.
+- Demonstrates core K6 concepts: virtual users (VUs), iterations, HTTP requests, and sleep/think time.
+- Foundation for building more complex performance test scenarios (stress, spike, soak, breakpoint tests).
+
+---
+
 ### Theoretical Topics: SQA Foundations
 📁 **Path**: [`Theoritical Topics/`](Theoritical%20Topics)
 
@@ -261,6 +276,7 @@ A collection of foundational study resources covering ISTQB-aligned software tes
 | **Language (UI Tests)** | [TypeScript](https://www.typescriptlang.org/) | Type-safe Playwright page objects & specs |
 | **ORM & Database** | [Sequelize](https://sequelize.org/) + [MySQL](https://www.mysql.com/) | CRUD operations & data modeling (Practice 3) |
 | **Test Data** | [Faker.js](https://fakerjs.dev/) | Dynamic fake data generation |
+| **Performance Testing** | [K6](https://k6.io/) | Load testing & performance benchmarking (Practice 5) |
 | **Test Design & Documentation** | MS Excel, MS Word | Test case design, BVA/EP matrices, defect tracking, AC |
 | **Version Control** | [Git](https://git-scm.com/) & [GitHub](https://github.com/) | Source code management, repository hygiene, and safety |
 
@@ -274,6 +290,7 @@ A collection of foundational study resources covering ISTQB-aligned software tes
 - **MySQL Server** (for Assignment 4 & Practice 3)
 - **dMoney API server** running at `http://localhost:5000` (for Assignment 3 & Practice 2)
 - **Playwright browsers** (for Practice 4 — installed via `npx playwright install`)
+- **K6** (for Practice 5 — install via [k6.io/docs/getting-started/installation/](https://k6.io/docs/getting-started/installation/))
 
 ### 1. Clone the Repository
 ```bash
@@ -346,6 +363,13 @@ npx playwright install
 npx playwright test
 # Single spec:  npx playwright test createuser.spec.ts
 # Headed mode:   npx playwright test --headed
+```
+
+### 10. Practice 5 — K6 Performance Testing
+```bash
+cd "practice5-k6"
+k6 run ex1.js
+# Run with custom options: k6 run --vus 10 --duration 30s ex1.js
 ```
 
 ---
