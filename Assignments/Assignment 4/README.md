@@ -78,7 +78,7 @@ DB_NAME=blogdb
 
 ### 4. Initialize the Database
 
-Run the application to create database tables:
+Run the application to automatically create the database and tables:
 
 ```bash
 node main.js
@@ -86,6 +86,7 @@ node main.js
 
 On first run, this will:
 - Authenticate the database connection
+- **Automatically create the `blogdb` database if it doesn't exist** (via Sequelize)
 - Create the `users` and `blogs` tables
 - Establish model associations
 - Seed default data if applicable
@@ -176,9 +177,9 @@ node main.js
 | Feature | Description |
 |---------|-------------|
 | **Registration** | Create account with first name, last name, email, and password |
-| **Login** | Authenticate with credentials |
+| **Login** | Authenticate with credentials (deactivated users cannot login) |
 | **Dashboard** | View own blogs and create new posts |
-| **Blog Management** | Create, update, delete own blogs |
+| **Blog Management** | Create, update, delete **only your own blogs** (ownership verified) |
 | **Search** | Search blogs by ID or title |
 
 ### Admin Features
@@ -186,15 +187,16 @@ node main.js
 | Feature | Description |
 |---------|-------------|
 | **User Management** | View all users, update status (activate/deactivate), delete users |
-| **Blog Management** | View all blogs from all users |
+| **Blog Management** | View all blogs from all users, **delete any blog** |
 | **User Deletion** | Remove users from the system |
 | **Status Awareness** | Admins warned if user already in requested state |
 
 ### Technical Features
 
-- Sequelize ORM for database operations
+- Sequelize ORM for database operations with **automatic database creation**
 - Input validation and error handling
 - Status-based access control (deactivated users cannot login)
+- **Blog ownership enforcement** - users can only update/delete their own blogs
 - Association-based querying with proper user name display
 
 ---

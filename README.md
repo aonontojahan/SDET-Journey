@@ -361,7 +361,7 @@ cd "practice4-playwright-batch-20"
 npm install
 npx playwright install
 npx playwright test
-# Single spec:  npx playwright test createuser.spec.ts
+# Single spec:  npx playwright test createuser.spec.`ts`
 # Headed mode:   npx playwright test --headed
 ```
 

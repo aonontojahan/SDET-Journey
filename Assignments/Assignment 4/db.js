@@ -13,8 +13,28 @@ const sequelize = new Sequelize(process.env.DB_NAME, process.env.DB_USER, proces
 // Initialize database connection and sync tables
 export async function initDB() {
     try {
+        // First, connect to a default database (mysql) to create the target database
+        const defaultSequelize = new Sequelize("mysql", process.env.DB_USER, process.env.DB_PASSWORD, {
+            host: process.env.DB_HOST || "localhost",
+            port: process.env.DB_PORT || 3306,
+            dialect: "mysql",
+            logging: false,
+        });
+
+        await defaultSequelize.authenticate()
+        console.log("Database connection successful ✅")
+
+        // Create database if not exists
+        await defaultSequelize.query(`CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME}`)
+        console.log(`Database ${process.env.DB_NAME} created/verified ✅`)
+
+        // Close the default connection
+        await defaultSequelize.close()
+
+        // Now connect to the target database
         await sequelize.authenticate()
         console.log("Database connected successfully ✅")
+
         await sequelize.sync({ alter: true }) // Create tables if they don't exist; alter if they do
         console.log("Tables synced successfully ✅")
     } catch (error) {
@@ -73,7 +93,7 @@ export const User = sequelize.define("User", {
     },
 }, {
     tableName: "users",
-    timestamps: true 
+    timestamps: false
 })
 
 // Define Blog model
@@ -109,7 +129,7 @@ export const Blog = sequelize.define("Blog", {
     },
 }, {
     tableName: "blogs",
-    timestamps: true,
+    timestamps: false,
 })
 
 // Define Relationship: One-to-Many

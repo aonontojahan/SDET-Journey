@@ -28,7 +28,7 @@ export async function getUserBlogs(userId) {
             include: [{ model: User, as: "user", attributes: ["firstName", "lastName"] }]
         })
         if (blogs.length === 0) {
-            console.log("📝 No blogs found for this user.")
+            console.log("📝 No blogs are found")
             return []
         }
         console.log(`\n=== YOUR BLOGS (${blogs.length}) ===`)
@@ -96,11 +96,17 @@ export async function searchBlog(searchTerm) {
 }
 
 // Update a blog by ID
-export async function updateBlog(blogId, updates) {
+export async function updateBlog(blogId, updates, currentUserId) {
     try {
         const blog = await Blog.findByPk(blogId)
         if (!blog) {
             console.log("❌ Blog not found with ID:", blogId)
+            return 0
+        }
+
+        // ✅ Check ownership - only blog owner can update
+        if (blog.userId !== currentUserId) {
+            console.log("❌ You can only update your own blogs!")
             return 0
         }
 
@@ -120,11 +126,17 @@ export async function updateBlog(blogId, updates) {
 }
 
 // Delete a blog by ID
-export async function deleteBlog(blogId) {
+export async function deleteBlog(blogId, currentUserId, isAdmin = false) {
     try {
         const blog = await Blog.findByPk(blogId)
         if (!blog) {
             console.log("❌ Blog not found with ID:", blogId)
+            return false
+        }
+
+        // ✅ Check ownership - only blog owner OR admin can delete
+        if (!isAdmin && blog.userId !== currentUserId) {
+            console.log("❌ You can only delete your own blogs!")
             return false
         }
 

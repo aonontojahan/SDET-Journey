@@ -200,7 +200,7 @@ async function updateBlogFunction() {
     }
 
     const newTitle = await askQuestion("Enter new title (or press Enter to skip): ")
-    const newContent = await askQuestion("Enter new content (or Enter to skip): ")
+    const newContent = await askQuestion("Enter new content (or press Enter to skip): ")
     const newCategory = await askQuestion("Enter new category (or press Enter to skip): ")
 
     // Check if any actual updates provided
@@ -214,7 +214,7 @@ async function updateBlogFunction() {
         blogTitle: newTitle.trim() || undefined,
         blog: newContent.trim() || undefined,
         category: newCategory.trim() || undefined
-    })
+    }, currentUser.id)  // ✅ Pass current user ID for ownership check
 
     // Verify update by fetching fresh data
     const updatedBlog = await Blog.findByPk(updateId)
@@ -243,11 +243,11 @@ async function deleteBlogFunction() {
     }
 
     const delBlog = await Blog.findByPk(delId)
-    if (delBlog) {
-        await deleteBlog(delId)
+    if (delBlog && delBlog.userId === currentUser.id) {
+        await deleteBlog(delId, currentUser.id)
         console.log(`\n✅ Blog ID ${delId} has been deleted successfully\n`)
     } else {
-        console.log(`\n❌ Blog ID ${delId} not found! No blog was deleted.\n`)
+        console.log(`\n❌ You can only delete your own blogs!\n`)
     }
 }
 
@@ -337,7 +337,7 @@ Enter your choice (1-7):
                     console.log("❌ Invalid blog ID! Please enter a valid number.")
                     break
                 }
-                await deleteBlog(delBlogId)
+                await deleteBlog(delBlogId, currentUser.id, currentUser.role === "admin")
                 break
             }
             case "7":
