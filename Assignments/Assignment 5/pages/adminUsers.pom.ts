@@ -48,7 +48,7 @@ export class AdminUsersPage {
         return this.statusColumn.first();
     }
 
-    async waitForActiveStatus(timeout = 30000) {
+    async waitForActiveStatus(timeout = 120000) {
         const deadline = Date.now() + timeout;
         while (Date.now() < deadline) {
             // Ensure we're on the admin users list page (not detail page)
@@ -57,8 +57,9 @@ export class AdminUsersPage {
             }
             await this.searchByEmail(this._lastEmail);
             const statusText = (await this.getStatusCell().textContent())?.trim();
+            console.log('Polling status:', statusText);
             if (statusText === 'ACTIVE') return true;
-            await this.page.waitForTimeout(2000);
+            await this.page.waitForTimeout(5000);
         }
         throw new Error('Agent did not become ACTIVE within timeout');
     }

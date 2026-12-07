@@ -11,6 +11,9 @@ import * as path from 'path';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+// Customer to receive money from agent
+const CUSTOMER_PHONE = '01716602697';
+
 const admin = {
     emailOrPhone: process.env.ADMIN_EMAIL!,
     password: process.env.ADMIN_PASSWORD!,
@@ -152,4 +155,43 @@ test('full E2E: register agent → admin activate → system deposit → agent l
     await agentProfilePage.goto();
     const balance = await agentProfilePage.expectBalance(2000);
     console.log('Step 7 done: Agent balance verified:', balance, 'BDT');
+
+    // ===== STEP 8: Agent deposits 500 Tk to customer via Cash In =====
+    const agentCashInPage = new SystemCashInPage(page);
+    await agentCashInPage.goto();
+
+    // Get balance before transfer
+    await agentProfilePage.goto();
+    const balanceBefore = await agentProfilePage.getBalance();
+    console.log('Agent balance before transfer:', balanceBefore, 'BDT');
+
+    await agentCashInPage.goto();
+    await agentCashInPage.cashIn(CUSTOMER_PHONE, 500);
+
+    // Verify cash in success
+    await page.waitForTimeout(3000);
+    const cashInErrorVisible = await agentCashInPage.errorAlert.isVisible().catch(() => false);
+    if (cashInErrorVisible) {
+        const errorText = await agentCashInPage.errorAlert.textContent();
+        console.log('Cash in error:', errorText);
+        throw new Error(`Cash in failed: ${errorText}`);
+    }
+
+    await expect(agentCashInPage.successMessage).toBeVisible({ timeout: 15000 });
+    await expect(agentCashInPage.transactionId).toBeVisible();
+
+    console.log('Step 8 done: Agent deposited 500 Tk to customer', CUSTOMER_PHONE);
+
+    // ===== STEP 9: Verify Agent balance decreased by 500 Tk =====
+    await agentProfilePage.goto();
+    const balanceAfter = await agentProfilePage.getBalance();
+    console.log('Agent balance after transfer:', balanceAfter, 'BDT');
+
+    const expectedAfter = balanceBefore - 500;
+    const actualAfter = parseFloat(balanceAfter);
+    // Allow small difference for potential fees (e.g., 12.5)
+    if (Math.abs(actualAfter - expectedAfter) > 20) {
+        throw new Error(`Expected balance ~${expectedAfter}, got ${actualAfter}`);
+    }
+    console.log('Step 9 done: Agent balance verified (decreased by ~500 Tk):', balanceAfter, 'BDT');
 });

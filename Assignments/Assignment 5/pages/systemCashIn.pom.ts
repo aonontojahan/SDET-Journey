@@ -19,7 +19,8 @@ export class SystemCashInPage {
         this.cashInButton = page.getByRole('button', { name: 'Cash In →' });
         this.transactionId = page.getByText(/^TXN[A-Z0-9]+$/);
         this.errorAlert = page.getByRole('alert').filter({ hasText: /\S/ });
-        this.successMessage = page.getByText('SYSTEM deposit to Agent successful');
+        // Success message differs: "SYSTEM deposit to Agent successful" (system) vs "Deposit successful" (agent)
+        this.successMessage = page.getByText(/Deposit successful|SYSTEM deposit to Agent successful/);
     }
 
     async goto() {
