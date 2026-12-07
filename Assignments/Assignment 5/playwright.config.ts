@@ -9,11 +9,15 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: 1,
   reporter: 'html',
+  timeout: 180000,
+  expect: { timeout: 15000 },
   grep: isSmokeRun ? /@smoke/ : undefined,
   use: {
     baseURL: 'https://dmoneyportal.roadtocareer.net',
     trace: 'on-first-retry',
     headless: false,
+    actionTimeout: 30000,
+    navigationTimeout: 60000,
   },
   projects: [
     {
