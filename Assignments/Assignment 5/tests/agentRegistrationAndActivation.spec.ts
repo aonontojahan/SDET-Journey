@@ -39,7 +39,7 @@ test('register agent and activate via admin', { tag: '@smoke' }, async ({ page }
     await expect(page).toHaveURL('/profile');
 
     // ===== STEP 3: Go to Admin User List and search for the agent =====
-    await page.goto('https://dmoneyportal.roadtocareer.net/admin/users');
+    await page.goto('/admin/users');
     await page.waitForLoadState('networkidle');
 
     // Select "Search by Email" from dropdown
@@ -52,12 +52,12 @@ test('register agent and activate via admin', { tag: '@smoke' }, async ({ page }
     const emailSearchInput = page.getByPlaceholder('e.g., user@example.com');
     await emailSearchInput.fill(testAgent.email);
 
-    // Click Search button
+    // Click Search button and wait for results
     const searchButton = page.getByRole('button', { name: 'Search', exact: true });
-    await searchButton.click();
-
-    // Wait for results
-    await page.waitForTimeout(2000);
+    await Promise.all([
+        page.waitForResponse(r => r.url().includes('/user/search/') && r.request().method() === 'GET'),
+        searchButton.click(),
+    ]);
 
     // ===== STEP 4: Get agent ID and navigate to detail page =====
     const row = page.locator('tbody tr', { hasText: testAgent.email });
@@ -67,13 +67,15 @@ test('register agent and activate via admin', { tag: '@smoke' }, async ({ page }
     const agentId = (await idCell.textContent().catch(() => ''))?.trim();
 
     // Navigate to detail page
-    await page.goto(`https://dmoneyportal.roadtocareer.net/admin/users/${agentId}`);
+    await page.goto(`/admin/users/${agentId}`);
     await page.waitForLoadState('networkidle');
 
     // ===== STEP 5: Click Edit User =====
     const editBtn = page.getByRole('button', { name: 'Edit User' });
-    await editBtn.click();
-    await page.waitForLoadState('networkidle');
+    await Promise.all([
+        page.waitForLoadState('networkidle'),
+        editBtn.click(),
+    ]);
 
     // ===== STEP 6: Change Account Status to Active =====
     const statusFormControl = page.locator('.MuiFormControl-root').filter({ hasText: 'Account Status' });
@@ -83,13 +85,13 @@ test('register agent and activate via admin', { tag: '@smoke' }, async ({ page }
 
     // ===== STEP 7: Save Changes =====
     const saveBtn = page.getByRole('button', { name: 'Save Changes' });
-    await saveBtn.click();
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(2000);
+    await Promise.all([
+        page.waitForLoadState('networkidle'),
+        saveBtn.click(),
+    ]);
 
     // ===== STEP 8: Verify status is now Active =====
-    const statusFormControlText = (await statusFormControl.textContent().catch(() => ''))?.trim();
-    expect(statusFormControlText).toContain('Active');
+    await expect(statusFormControl).toContainText('Active', { timeout: 5000 });
 
     console.log('Agent activated successfully:', testAgent.email);
 });

@@ -27,7 +27,8 @@ export class SignUpPage {
         this.roleDropdown = formControl.getByRole('combobox');
         this.registerButton = page.getByRole('button', { name: 'Create Account →' });
         this.errorAlert = page.getByRole('alert').filter({ hasText: /\S/ });
-        this.successMessage = page.getByText('Registration successful');
+        // Exact success message from the page
+        this.successMessage = page.getByText('Registration successful. Your account is pending approval by an admin.');
     }
 
     async goto() {
