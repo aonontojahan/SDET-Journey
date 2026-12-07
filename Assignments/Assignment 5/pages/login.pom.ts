@@ -9,6 +9,10 @@ export class LoginPage {
     readonly loginButton: Locator;
     readonly errorAlert: Locator;
 
+    // OTP screen
+    readonly otpInput: Locator;
+    readonly verifyOtpButton: Locator;
+
     constructor(page: Page) {
         this.page = page;
 
@@ -16,6 +20,9 @@ export class LoginPage {
         this.passwordInput = page.locator('input[type="password"]');
         this.loginButton = page.getByRole('button', { name: 'Login →' });
         this.errorAlert = page.getByRole('alert').filter({ hasText: /\S/ });
+
+        this.otpInput = page.getByPlaceholder('• • • •');
+        this.verifyOtpButton = page.getByRole('button', { name: 'Verify OTP →' });
     }
 
     async goto() {
@@ -26,5 +33,10 @@ export class LoginPage {
         await this.emailOrPhoneInput.fill(emailOrPhone);
         await this.passwordInput.fill(password);
         await this.loginButton.click();
+    }
+
+    async verifyOtp(otp: string) {
+        await this.otpInput.fill(otp);
+        await this.verifyOtpButton.click();
     }
 }

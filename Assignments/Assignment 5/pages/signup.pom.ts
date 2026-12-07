@@ -11,7 +11,6 @@ export class SignUpPage {
     readonly nidInput: Locator;
     readonly roleDropdown: Locator;
     readonly registerButton: Locator;
-    readonly errorAlert: Locator;
     readonly successMessage: Locator;
 
     constructor(page: Page) {
@@ -26,7 +25,6 @@ export class SignUpPage {
         const formControl = page.locator('.MuiFormControl-root').filter({ hasText: 'Account Type (Role)' });
         this.roleDropdown = formControl.getByRole('combobox');
         this.registerButton = page.getByRole('button', { name: 'Create Account →' });
-        this.errorAlert = page.getByRole('alert').filter({ hasText: /\S/ });
         // Exact success message from the page
         this.successMessage = page.getByText('Registration successful. Your account is pending approval by an admin.');
     }

@@ -2,10 +2,22 @@ import { test, expect } from '@playwright/test';
 import { SignUpPage } from '../pages/signup.pom';
 import { LoginPage } from '../pages/login.pom';
 import { SystemCashInPage } from '../pages/systemCashIn.pom';
+import { AdminUsersPage } from '../pages/adminUsers.pom';
+import { extractOTP } from '../utils/readMail';
 import { faker } from '@faker-js/faker';
+import * as dotenv from 'dotenv';
+import * as path from 'path';
 
-const admin = { emailOrPhone: 'admin@dmoney.com', password: '1234' };
-const system = { emailOrPhone: 'system@dmoney.com', password: '1234' };
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+
+const admin = {
+    emailOrPhone: process.env.ADMIN_EMAIL!,
+    password: process.env.ADMIN_PASSWORD!,
+};
+const system = {
+    emailOrPhone: process.env.SYSTEM_EMAIL!,
+    password: process.env.SYSTEM_PASSWORD!,
+};
 
 function generateTestAgent() {
     const phoneSuffix = faker.string.numeric(8);
@@ -20,7 +32,7 @@ function generateTestAgent() {
     return { name, email, password: '1234', phone, nid, role: 'Agent' as const };
 }
 
-test('full E2E: register agent → admin activate → system deposit 2000', { tag: '@smoke' }, async ({ page, context }) => {
+test('full E2E: register agent → admin activate → system deposit → agent login with OTP', { tag: '@smoke' }, async ({ page, context }) => {
     const testAgent = generateTestAgent();
     console.log('Test agent:', testAgent);
 
@@ -40,26 +52,15 @@ test('full E2E: register agent → admin activate → system deposit 2000', { ta
     console.log('Step 2 done: Admin logged in');
 
     // ===== STEP 3: Admin activates the agent =====
-    await page.goto('/admin/users');
-    await page.waitForLoadState('networkidle');
+    const adminUsersPage = new AdminUsersPage(page);
+    await adminUsersPage.goto();
 
-    // Search by Email
-    const formControl = page.locator('.MuiFormControl-root').filter({ hasText: 'Search Type' });
-    const searchTypeDropdown = formControl.getByRole('combobox');
-    await searchTypeDropdown.click();
-    await page.getByRole('option', { name: 'Search by Email', exact: true }).click();
-
-    const emailSearchInput = page.getByPlaceholder('e.g., user@example.com');
-    await emailSearchInput.fill(testAgent.email);
-
-    const searchButton = page.getByRole('button', { name: 'Search', exact: true });
-    await Promise.all([
-        page.waitForResponse(r => r.url().includes('/user/search/') && r.request().method() === 'GET'),
-        searchButton.click(),
-    ]);
+    // Search by email and set for polling
+    await adminUsersPage.searchByEmail(testAgent.email);
+    adminUsersPage.setSearchEmail(testAgent.email);
 
     // Get agent ID and navigate to detail
-    const row = page.locator('tbody tr', { hasText: testAgent.email });
+    const row = await adminUsersPage.getFirstRow();
     await expect(row).toBeVisible({ timeout: 10000 });
 
     const idCell = row.locator('td').first();
@@ -89,8 +90,10 @@ test('full E2E: register agent → admin activate → system deposit 2000', { ta
     await expect(statusFormControl).toContainText('Active', { timeout: 10000 });
     console.log('Step 3 done: Agent activated');
 
-    // Wait for activation to propagate
-    await page.waitForTimeout(5000);
+    // Poll for activation to propagate in backend
+    console.log('Waiting for activation to propagate...');
+    await adminUsersPage.waitForActiveStatus(30000);
+    console.log('Verified agent is ACTIVE in system');
 
     // ===== STEP 4: Login as System (clear cookies first) =====
     await context.clearCookies();
@@ -118,7 +121,28 @@ test('full E2E: register agent → admin activate → system deposit 2000', { ta
     await expect(cashInPage.successMessage).toBeVisible({ timeout: 15000 });
     await expect(cashInPage.transactionId).toBeVisible();
 
-    // Check final URL - should stay on cash-in page
-    console.log('Final URL:', page.url());
     console.log('Step 5 done: Deposit successful for', testAgent.phone);
+
+    // ===== STEP 6: Login as Agent with OTP =====
+    await context.clearCookies();
+    await page.goto('/login');
+    await page.waitForLoadState('networkidle');
+
+    const loginTime = Date.now();
+    await loginPage.login(testAgent.phone, testAgent.password);
+
+    const otpRequired = await Promise.race([
+        loginPage.otpInput.waitFor().then(() => true),
+        page.waitForURL('/profile').then(() => false),
+    ]);
+
+    if (otpRequired) {
+        console.log('OTP required, fetching from Gmail...');
+        const otp = await extractOTP(loginTime);
+        console.log('OTP received:', otp);
+        await loginPage.verifyOtp(otp);
+    }
+
+    await expect(page).toHaveURL('/profile');
+    console.log('Step 6 done: Agent logged in successfully with OTP');
 });
