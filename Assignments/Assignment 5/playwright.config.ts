@@ -1,6 +1,7 @@
+/// <reference types="node" />
 import { defineConfig, devices } from '@playwright/test';
 
-const isSmokeRun = process.argv.some(arg => arg.includes('@smoke'));
+const isSmokeRun = process.argv.some((arg: string) => arg.includes('@smoke'));
 
 export default defineConfig({
   testDir: './tests',
