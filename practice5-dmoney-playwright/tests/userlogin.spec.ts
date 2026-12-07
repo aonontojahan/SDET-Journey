@@ -3,12 +3,12 @@ import { LoginPage } from '../pages/login.pom';
 import { extractOTP } from '../utils/readMail';
 
 const customer = {
-    emailOrPhone: '01686606903',
+    emailOrPhone: '01790580317',
     password: '1234',
 };
 
 const agent = {
-    emailOrPhone: '01686606901',
+    emailOrPhone: '01749184475',
     password: '1234',
 };
 
