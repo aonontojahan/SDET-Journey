@@ -3,6 +3,7 @@ import { SignUpPage } from '../pages/signup.pom';
 import { LoginPage } from '../pages/login.pom';
 import { SystemCashInPage } from '../pages/systemCashIn.pom';
 import { AdminUsersPage } from '../pages/adminUsers.pom';
+import { AgentProfilePage } from '../pages/agentProfile.pom';
 import { extractOTP } from '../utils/readMail';
 import { faker } from '@faker-js/faker';
 import * as dotenv from 'dotenv';
@@ -145,4 +146,10 @@ test('full E2E: register agent → admin activate → system deposit → agent l
 
     await expect(page).toHaveURL('/profile');
     console.log('Step 6 done: Agent logged in successfully with OTP');
+
+    // ===== STEP 7: Verify Agent balance is 2000 Tk =====
+    const agentProfilePage = new AgentProfilePage(page);
+    await agentProfilePage.goto();
+    const balance = await agentProfilePage.expectBalance(2000);
+    console.log('Step 7 done: Agent balance verified:', balance, 'BDT');
 });
