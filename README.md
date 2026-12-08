@@ -394,4 +394,4 @@ This repository strictly enforces best practices for sensitive data protection:
 
 ## 📄 License
 
-This repository is licensed under the [Apache License 2.0](LICENSE).
+This repository iss licensed under the [Apache License 2.0](LICENSE).
