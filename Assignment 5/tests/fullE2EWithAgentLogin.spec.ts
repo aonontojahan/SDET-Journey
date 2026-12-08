@@ -12,7 +12,7 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 // Customer to receive money from agent
-const CUSTOMER_PHONE = '01736678112';
+const CUSTOMER_PHONE = '01779780343';
 
 const admin = {
     emailOrPhone: process.env.ADMIN_EMAIL!,
