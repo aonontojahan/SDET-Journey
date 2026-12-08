@@ -193,7 +193,3 @@ IMAP_PORT=993
 - **Headed Run Video:** `test-results/videos/` (saved automatically when running `npm run test:regression`)
 
 ---
-
-## Author
-
-**Abu Torab** — Batch 20 (UI Automation — Playwright)
