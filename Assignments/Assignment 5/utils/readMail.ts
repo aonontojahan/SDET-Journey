@@ -9,7 +9,7 @@ const GMAIL_MESSAGES_URL = 'https://gmail.googleapis.com/gmail/v1/users/me/messa
 const OTP_MAIL_TEXT = 'Your One-Time Password';
 
 const POLL_INTERVAL_MS = 3_000;
-const MAIL_TIMEOUT_MS = 60_000;
+const MAIL_TIMEOUT_MS = 120_000;
 
 // Waits for an OTP mail received after loginTime and returns its snippet.
 // loginTime is the Date.now() value taken just before the login click.

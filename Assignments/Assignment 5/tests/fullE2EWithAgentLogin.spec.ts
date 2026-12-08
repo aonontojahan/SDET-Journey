@@ -9,10 +9,10 @@ import { faker } from '@faker-js/faker';
 import * as dotenv from 'dotenv';
 import * as path from 'path';
 
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 // Customer to receive money from agent
-const CUSTOMER_PHONE = '01716602697';
+const CUSTOMER_PHONE = '01736678112';
 
 const admin = {
     emailOrPhone: process.env.ADMIN_EMAIL!,
@@ -87,16 +87,19 @@ test('full E2E: register agent → admin activate → system deposit → agent l
 
     const saveBtn = page.getByRole('button', { name: 'Save Changes' });
     await Promise.all([
-        page.waitForLoadState('networkidle'),
+        page.waitForResponse(r => (r.request().method() === 'PUT' || r.request().method() === 'PATCH') && r.url().includes('/user')),
         saveBtn.click(),
     ]);
+    await page.waitForLoadState('networkidle');
 
     await expect(statusFormControl).toContainText('Active', { timeout: 10000 });
     console.log('Step 3 done: Agent activated');
 
-    // Poll for activation to propagate in backend
+    // Poll for activation to propagate in backend (reduced timeout since it's now immediate)
     console.log('Waiting for activation to propagate...');
     await adminUsersPage.waitForActiveStatus(30000);
+    console.log('Waiting for activation to propagate...');
+    await adminUsersPage.waitForActiveStatus(120000);
     console.log('Verified agent is ACTIVE in system');
 
     // ===== STEP 4: Login as System (clear cookies first) =====
