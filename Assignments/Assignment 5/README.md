@@ -241,8 +241,6 @@ npm run test:report        # View HTML report
 | **10** | **Gitignore organization** | **5** | ✅ Properly configured | Excludes node_modules, .env, reports, CSVs |
 | **11** | **Repo submission** | **10** | ✅ Submitted | GitHub repo at SDET-Journey |
 
-**Total Score: 100/100** 🎯
-
 ---
 
 ## Git Ignore Configuration
