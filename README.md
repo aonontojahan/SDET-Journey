@@ -17,6 +17,19 @@
 
 ---
 
+## Table of Contents
+
+- [Technologies Used](#technologies-used)
+- [About This Repository](#about-this-repository)
+  - [What is DMoney?](#what-is-dmoney)
+  - [Assignment 2 — DMoney Complete API Automation (Postman + Newman)](#assignment-2--dmoney-complete-api-automation-postman--newman)
+  - [Assignment 3 — Mocha + Chai Integration Testing for the DMoney API](#assignment-3--mocha--chai-integration-testing-for-the-dmoney-api)
+  - [Assignment 4 — Blogging Platform CRUD Console Application](#assignment-4--blogging-platform-crud-console-application)
+  - [Assignment 5 — DMoney Portal Playwright E2E UI Automation](#assignment-5--dmoney-portal-playwright-e2e-ui-automation)
+- [My Perspective — What I Learned & What I Can Manage](#my-perspective--what-i-learned--what-i-can-manage)
+
+---
+
 ## About This Repository
 
 ### What is DMoney?
