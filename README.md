@@ -97,14 +97,5 @@ Working through Assignments 2 → 3 → 4 → 5 has taken me from basic API requ
 
 ---
 
-## Quick Links
-
-- [Assignment 5](Assignments/Assignment%205/README.md)
-- [Assignment 4](Assignments/Assignment%204/README.md)
-- [Assignment 3](Assignments/Assignment%203/README.md)
-- [Assignment 2](Assignments/Assignment%202/README.md)
-
----
-
 **Author:** [aonontojahan](https://aonontojahan.vercel.app)  
 **© 2026 aonontojahan.vercel.app**
