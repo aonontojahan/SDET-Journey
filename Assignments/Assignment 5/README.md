@@ -135,7 +135,7 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration â
 
 ## Test Cases (Google Sheet)
 
-- **Google Sheet Link:** [DMoney Portal Playwright Test Cases (Google Sheet)](https://docs.google.com/spreadsheets/d/1e14BeJvJ-rwipy_A1I1YDJ96AtWaVlu4Gzw-ic4E27g/edit?usp=sharing)
+- **Google Sheet Link:** [DMoney Portal Playwright Test Cases (Google Sheet)](https://docs.google.com/spreadsheets/d/1KBBCOnBVn_VjQh8SkPl5eS7ZM2j9-2ca/edit?usp=sharing&ouid=106248465366270776795&rtpof=true&sd=true)
 - Local CSV copy: [`test-cases/DMoney_Test_Cases.csv`](test-cases/DMoney_Test_Cases.csv)
 
 ---
