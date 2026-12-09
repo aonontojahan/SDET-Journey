@@ -1,4 +1,4 @@
-# SDET Journey
+# SDET (Software Development Engineer in Test) Journey
 
 ## Technologies Used
 
