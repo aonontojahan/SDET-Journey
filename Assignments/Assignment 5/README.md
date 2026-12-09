@@ -1,4 +1,4 @@
-# DMoney Portal — Playwright E2E UI Automation (POM)
+# DMoney Portal — Playwright E2E UI Automation
 
 End-to-end UI test automation suite for the **DMoney Portal** (`https://dmoneyportal.roadtocareer.net`) built with **Playwright**, **TypeScript**, and the **Page Object Model (POM)** design pattern.
 
@@ -6,7 +6,7 @@ End-to-end UI test automation suite for the **DMoney Portal** (`https://dmoneypo
 
 ## Table of Contents
 
-- [Assignment Overview](#assignment-overview)
+- [Project Overview](#project-overview)
 - [Project Architecture (POM)](#project-architecture-pom)
 - [Test Coverage & Suites](#test-coverage--suites)
 - [Test Cases (Google Sheet)](#test-cases-google-sheet)
@@ -16,11 +16,11 @@ End-to-end UI test automation suite for the **DMoney Portal** (`https://dmoneypo
 - [Prerequisites & Setup](#prerequisites--setup)
 - [How to Run Tests](#how-to-run-tests)
 - [Generated Outputs](#generated-outputs)
-- [Assignment Criteria Compliance](#assignment-criteria-compliance)
+- [Compliance](#compliance)
 
 ---
 
-## Assignment Overview
+## Project Overview
 
 | Item | Details |
 |---|---|
@@ -41,14 +41,15 @@ flowchart LR
     D --> E[Reload & Verify Active]
     E --> F[System Login & Deposit 2000 Tk]
     F --> G[Verify System Transaction Record]
-    G --> H[Agent Login + Gmail OTP]
-    H --> I[Verify Balance = 2000 Tk]
-    I --> J[Agent Deposits 500 Tk to Customer]
-    J --> K[Verify Updated Balance & Statement]
-    K --> L[Agent Logout & Password Reset via Gmail]
-    L --> M[Verify Old Password Fails]
-    M --> N[Login with New Password + OTP]
-    N --> O[Extract Self Statement & Export CSV]
+    G --> H[System Login & Deposit 2000 Tk to Agent]
+    H --> I[Agent Login + Gmail OTP]
+    I --> J[Verify Balance = 2000 Tk]
+    J --> K[Agent Deposits 500 Tk to Customer]
+    K --> L[Verify Updated Balance & Statement]
+    L --> M[Agent Logout & Password Reset via Gmail]
+    M --> N[Verify Old Password Fails]
+    N --> O[Login with New Password + OTP]
+    O --> P[Extract Self Statement & Export CSV]
 ```
 
 ---
@@ -93,7 +94,8 @@ flowchart LR
 ## Test Coverage & Suites
 
 ### 1. Regression Suite (`@regression`) — 21 Test Cases (18 Positive + 3 Negative)
-Covers all 20 required assignment validations plus 3 dedicated negative test cases:
+
+Covers all 20 required validations plus 3 dedicated negative test cases:
 
 | Test ID | Description | Type |
 |---------|-------------|------|
@@ -120,6 +122,7 @@ Covers all 20 required assignment validations plus 3 dedicated negative test cas
 | **TC-21** | Self Statement table data is exported to `self_statement_YYYY-MM-DD.csv` | Positive |
 
 ### 2. Smoke Suite (`@smoke`) — 6 Positive Test Cases Only
+
 Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration → Admin activation → System `2000 Tk` deposit → Agent OTP login & balance check → `500 Tk` Cash In to Customer → Self Statement verification & CSV export.
 
 | Test ID | Description |
@@ -127,7 +130,7 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration �
 | **SMK-01** | Verify new Agent registration succeeds |
 | **SMK-02** | Verify Admin login and Agent account activation |
 | **SMK-03** | Verify System login and 2000 Tk deposit to Agent |
-| **SMK-04** | Verify Agent OTP login and initial 2000 Tk balance |
+| **SMK-04** | Verify Agent OTP login and initial 2000 balance |
 | **SMK-05** | Verify Agent deposits 500 Tk to existing Customer and balance updates |
 | **SMK-06** | Verify Self Statement displays transactions and exports CSV |
 
@@ -135,20 +138,20 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration �
 
 ## Test Cases (Google Sheet)
 
-- **Google Sheet Link:** [DMoney Portal Playwright Test Cases (Google Sheet)](https://docs.google.com/spreadsheets/d/1KBBCOnBVn_VjQh8SkPl5eS7ZM2j9-2ca/edit?usp=sharing&ouid=106248465366270776795&rtpof=true&sd=true)
+- **Google Sheet Link:** [DMoney Portal Playwright Test Cases](https://docs.google.com/spreadsheets/d/1KBBCOnBVn_VjQh8SkPl5eS7ZM2j9-2ca/edit?usp=sharing&ouid=106248465366270776795&rtpof=true&sd=true)
 - Local CSV copy: [`test-cases/DMoney_Test_Cases.csv`](test-cases/DMoney_Test_Cases.csv)
 
 ---
 
 ## Headed Execution Demo Video
 
-- **Full Automation Video (Headed Mode):** [`docs/videos/dmoney-regression-headed.webm`](https://drive.google.com/file/d/1-VhS3vkNq-V61Bocp2rmjt0o1mxcUhzB/view?usp=sharing)
+- **Full Automation Video (Headed Mode):** [`docs/videos/dmoney-regression-headed.webm`](docs/videos/dmoney-regression-headed.webm)
 
 ---
 
 ## Regression Test Result
 
-![Regression Test Result]()
+![Regression Test Result](docs/screenshots/regression-test-result.png)
 
 > **Note:** The regression test result screenshot will be generated after running `npm run test:regression`. Run the regression suite to capture the latest test result.
 
@@ -156,7 +159,7 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration �
 
 ## Smoke Test Result
 
-![Smoke Test Result]()
+![Smoke Test Result](docs/screenshots/smoke-test-result.png)
 
 ---
 
@@ -229,7 +232,7 @@ npm run test:report        # View HTML report
 
 ---
 
-## Assignment Criteria Compliance
+## Compliance
 
 | # | Criteria | Weight | Status | Evidence |
 |---|---|---|---|---|
