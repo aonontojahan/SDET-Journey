@@ -40,11 +40,15 @@ export class RegisterPage extends BasePage {
     await this.nidInput.fill(user.nid);
 
     await this.roleDropdown.click();
+
+    // Wait for dropdown options to appear with longer timeout
+    await this.page.locator('li[role="option"]').first().waitFor({ state: 'visible', timeout: 15000 });
+
     const roleOption = this.page
       .locator('li[role="option"]')
       .filter({ hasText: new RegExp(user.role, 'i') })
       .first();
-    await roleOption.waitFor({ state: 'visible', timeout: 5000 });
+    await roleOption.waitFor({ state: 'visible', timeout: 15000 });
     await roleOption.click();
 
     await this.submitButton.click();
