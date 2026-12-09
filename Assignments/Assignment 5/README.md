@@ -263,20 +263,7 @@ The test suite uses Gmail plus-aliases for unique email addresses per test run:
 - **Example:** `aonontojahan+8392@gmail.com`
 - All OTPs deliver to your primary Gmail inbox
 
----
-
 ## Troubleshooting
-
-| Issue | Solution |
-|---|---|
-| OTP not received | Verify Gmail IMAP is enabled, App Password is correct |
-| Self Statement shows 0 transactions | Ensure date range includes transaction date (use RESET TO TODAY) |
-| Tests timeout | Increase timeouts in `playwright.config.ts` |
-| Browser not found | Run `npx playwright install chromium` |
-
----
-
----
 
 **Author:** [aonontojahan](https://aonontojahan.vercel.app)  
 **© 2026 aonontojahan.vercel.app** — All rights reserved.
