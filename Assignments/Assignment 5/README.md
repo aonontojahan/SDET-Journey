@@ -6,7 +6,7 @@ End-to-end UI test automation suite for the **DMoney Portal** (`https://dmoneypo
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
+- [Overview](#overview)
 - [Project Architecture (POM)](#project-architecture-pom)
 - [Test Coverage & Suites](#test-coverage--suites)
 - [Test Cases (Google Sheet)](#test-cases-google-sheet)
@@ -20,37 +20,29 @@ End-to-end UI test automation suite for the **DMoney Portal** (`https://dmoneypo
 
 ---
 
-## Project Overview
+## Overview
 
-| Item | Details |
-|---|---|
-| **Batch** | Batch 20 — UI Automation (Playwright) |
-| **Application URL** | https://dmoneyportal.roadtocareer.net |
-| **Framework & Language** | Playwright Test Runner + TypeScript |
-| **Design Pattern** | Page Object Model (POM) |
-| **Email OTP & Reset Handling** | Automated via Gmail IMAP (`imap-simple` + `mailparser`) |
-| **Statement Export** | `self_statement_YYYY-MM-DD.csv` (e.g., `self_statement_2026-12-09.csv`) |
+This project delivers a **complete end-to-end UI test automation suite** for the DMoney Portal, a digital financial services platform. Built with **Playwright** and **TypeScript**, it follows the **Page Object Model (POM)** design pattern for maintainability and scalability.
 
-### Automated End-to-End Workflow
+### What This Suite Covers
 
-```mermaid
-flowchart LR
-    A[Open Portal & Sign Up] --> B[Register New Agent]
-    B --> C[Verify Inactive Agent Login Fails]
-    C --> D[Admin Login & Activate Agent]
-    D --> E[Reload & Verify Active]
-    E --> F[System Login & Deposit 2000 Tk]
-    F --> G[Verify System Transaction Record]
-    G --> H[System Login & Deposit 2000 Tk to Agent]
-    H --> I[Agent Login + Gmail OTP]
-    I --> J[Verify Balance = 2000 Tk]
-    J --> K[Agent Deposits 500 Tk to Customer]
-    K --> L[Verify Updated Balance & Statement]
-    L --> M[Agent Logout & Password Reset via Gmail]
-    M --> N[Verify Old Password Fails]
-    N --> O[Login with New Password + OTP]
-    O --> P[Extract Self Statement & Export CSV]
-```
+| Area | Implementation |
+|------|----------------|
+| **User Registration** | Agent & Customer sign-up with dynamic Gmail alias generation |
+| **Admin Operations** | Admin login, user lookup, PENDING→ACTIVE agent activation |
+| **System Transactions** | System login & 2000 Tk deposit to Agent |
+| **Agent Workflow** | Agent OTP login (Gmail IMAP), balance verification, 500 Tk cash-in to Customer |
+| **Self Statement** | Date-filtered transaction extraction, table scraping, CSV export |
+| **Security** | Password reset via email token, old password rejection, new password login |
+| **Negative Testing** | 3 dedicated negative cases: inactive login, over-balance deposit, old password rejection |
+
+### Key Technical Highlights
+
+- **Gmail IMAP Integration**: Real-time 4-digit OTP polling & password reset link extraction via `imap-simple` + `mailparser`
+- **Dynamic Test Data**: Unique emails per run using Gmail plus-aliasing (`user+1234@gmail.com`)
+- **Video Recording**: Full headed-mode execution captured automatically
+- **Dual Test Suites**: 21-test regression (positive + negative) + 6-test smoke (happy path only)
+- **CI-Ready**: HTML reports, screenshots, and structured output for pipeline integration
 
 ---
 
@@ -205,7 +197,7 @@ IMAP_PORT=993
 ### Quick Start
 
 ```bash
-# From the Assignment 5 directory
+# From the project directory
 cd "Assignments/Assignment 5"
 
 # Install dependencies (first time only)
@@ -285,5 +277,7 @@ The test suite uses Gmail plus-aliases for unique email addresses per test run:
 
 ---
 
-**Last Updated:** December 9, 2026  
-**Batch:** 20 — UI Automation (Playwright)
+---
+
+**Author:** [aonontojahan](https://aonontojahan.vercel.app)  
+**© 2026 aonontojahan.vercel.app** — All rights reserved.
