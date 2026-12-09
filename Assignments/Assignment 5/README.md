@@ -142,13 +142,13 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration â
 
 ## Headed Execution Demo Video
 
-- **Full Automation Video (Headed Mode):** [`docs/videos/dmoney-regression-headed.webm`](docs/videos/dmoney-regression-headed.webm)
+- **Full Automation Video (Headed Mode):** [`docs/videos/dmoney-regression-headed.webm`](https://drive.google.com/file/d/1-VhS3vkNq-V61Bocp2rmjt0o1mxcUhzB/view?usp=sharing)
 
 ---
 
 ## Regression Test Result
 
-![Regression Test Result](docs/screenshots/regression-test-result.png)
+![Regression Test Result]()
 
 > **Note:** The regression test result screenshot will be generated after running `npm run test:regression`. Run the regression suite to capture the latest test result.
 
@@ -156,7 +156,7 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration â
 
 ## Smoke Test Result
 
-![Smoke Test Result](docs/screenshots/smoke-test-result.png)
+![Smoke Test Result]()
 
 ---
 
