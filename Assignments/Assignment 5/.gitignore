@@ -12,13 +12,10 @@ package-lock.json
 *.key
 
 # Playwright generated output
-playwright-report/
-test-results/
+
 blob-report/
 playwright/.cache/
 playwright/.auth/
-self_statement_*.csv
-!sample_self_statement.csv
 
 # Logs & temp files
 *.log
