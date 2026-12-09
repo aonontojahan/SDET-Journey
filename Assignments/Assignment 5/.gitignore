@@ -5,7 +5,9 @@ package-lock.json
 # Environment & secrets — never commit real credentials
 .env
 .env.*
-!.env.example
+*.env
+*.env.*
+!env.example
 *.pem
 *.key
 
@@ -15,8 +17,6 @@ test-results/
 blob-report/
 playwright/.cache/
 playwright/.auth/
-
-# Generated self-statement exports (sample file kept via negation below)
 self_statement_*.csv
 !sample_self_statement.csv
 
@@ -30,7 +30,7 @@ self_statement_*.csv
 .DS_Store
 Thumbs.db
 
-# IDE & editor files
+# IDE and editor files
 .vscode/
 .idea/
 
