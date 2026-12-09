@@ -1,88 +1,133 @@
 # SDET Journey
 
-A collection of SDET automation projects and test suites across various batches and technology stacks.
+## Technologies Used
+
+- **Playwright** — End-to-end UI automation framework
+- **TypeScript** — Typed JavaScript for scalable test maintenance
+- **Page Object Model (POM)** — Design pattern for reusable test components
+- **Gmail IMAP** — OTP polling and password reset link extraction
+- **CSV Processing** — Self statement export and parsing
+- **Mermaid** — Diagram generation for workflow visualization
 
 ---
 
-## Projects
+## About This Repository
 
-### Assignment 5 — DMoney Portal Playwright E2E
-[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)]()
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)]()
-[![POM](https://img.shields.io/badge/Page%20Object%20Model-Pattern-blue)]()
-[![Active](https://img.shields.io/badge/Status-Active-brightgreen)]()
+This repository contains **SDET automation projects** focused on the **DMoney Portal** — a digital financial services platform (`https://dmoneyportal.roadtocareer.net`).
 
-**End-to-end UI test automation** for the DMoney Portal financial platform. Covers agent registration, admin activation, system deposits, agent cash-in, self-statement extraction, and password reset flows.
+The primary project is **Assignment 5**, a comprehensive **Playwright E2E UI Automation suite** built with the **Page Object Model (POM)** design pattern. It automates the full customer journey including agent registration, admin activation, system deposits, agent cash-in transactions, self-statement extraction, and password reset flows via Gmail OTP.
 
-- **Application:** https://dmoneyportal.roadtocareer.net
-- **Test Suites:** 21 regression (18✅ + 3❌) | 6 smoke (happy path)
-- **Key Features:** Gmail IMAP OTP polling, CSV export, headed video recording, dynamic Gmail aliasing
-- **Details:** [View README →](Assignments/Assignment%205/README.md)
+**Total Test Coverage:** 21 regression tests (18 positive + 3 negative) + 6 smoke tests (happy path only)
+
+**Key Technologies:** Playwright, TypeScript, Gmail IMAP (imap-simple + mailparser), dynamic Gmail aliasing, headed mode video recording, self-statement CSV generation.
 
 ---
 
-### practice5-dmoney-playwright
-[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)]()
-[![Practice](https://img.shields.io/badge/Type-Practice-orange)]()
+## Assignment 5 — DMoney Portal Playwright E2E
 
-Additional DMoney Portal practice tests extending the core Assignment 5 suite with supplementary scenarios and edge cases.
+### Tech Stack
 
----
+- **Framework:** Playwright Test Runner
+- **Language:** TypeScript
+- **Design Pattern:** Page Object Model (POM)
+- **Utilities:** Gmail IMAP (imap-simple + mailparser), CSV helper, test data generator
+- **Reporter:** HTML Reporter with video recording
+- **Execution:** Headed mode with video capture
 
-### practice5-k6
-[![k6](https://img.shields.io/badge/k6-7D64FF?style=flat&logo=k6&logoColor=white)]()
-[![Performance](https://img.shields.io/badge/Type-Performance-red)]()
+### What We Do
 
-K6 performance testing scripts for load testing the DMoney Portal API endpoints and critical user flows.
+This assignment delivers a complete end-to-end test automation suite for the DMoney Portal, covering the entire financial workflow from user registration to self-statement export.
 
----
+**Core Features Automated:**
+- Agent registration with dynamic Gmail alias generation (`user+1234@gmail.com`)
+- Admin login and PENDING→ACTIVE agent activation
+- System login and 2000 Tk deposit to Agent
+- Agent OTP login via live 4-digit Gmail OTP
+- Balance verification (exact amount checks)
+- Agent deposits 500 Tk to existing Customer
+- Self Statement extraction and CSV export
+- Password reset via Gmail reset link
+- Old password rejection after reset
 
-### practice4-playwright-batch-20
-[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat&logo=playwright&logoColor=white)]()
-[![Batch 20](https://img.shields.io/badge/Batch-20-blue)]()
+### Test Suites
 
-Practice Playwright test suite covering core UI automation patterns, selectors, and test structure fundamentals.
+- **Regression (`@regression`):** 21 tests — Covers all 20 required validations plus 3 dedicated negative test cases
+  - TC-02: Inactive agent cannot log in before admin activation
+  - TC-15: Agent cannot deposit exceeding available balance
+  - TC-18: Old password fails after password reset
 
----
+- **Smoke (`@smoke`):** 6 tests — Positive happy-path only
+  - SMK-01 to SMK-06: Registration → Admin activation → System deposit → OTP login → Cash-in → Statement
 
-### practice3-basic-CRUD-batch-20
-[![Custom](https://img.shields.io/badge/Framework-Custom-gray)]()
-[![CRUD](https://img.shields.io/badge/Focus-CRUD-green)]()
+### Key Capabilities
 
-Basic CRUD automation tests demonstrating create, read, update, delete operations with custom test framework.
-
----
-
-### practice2-mocha-batch-20
-[![Mocha](https://img.shields.io/badge/Mocha-8D6748?style=flat&logo=mocha&logoColor=white)]()
-[![Chai](https://img.shields.io/badge/Chai-A30701?style=flat&logo=chai&logoColor=white)]()
-
-Mocha + Chai test suite for learning BDD-style test writing, assertions, and test organization patterns.
-
----
-
-### practice1-dmoney-batch-20
-[![Custom](https://img.shields.io/badge/Framework-Custom-gray)]()
-[![Initial](https://img.shields.io/badge/Phase-Initial-lightgrey)]()
-
-Initial DMoney batch test files — early exploration of the application and test automation concepts.
+- **Gmail IMAP Integration:** Real-time 4-digit OTP polling and password reset URL extraction
+- **Dynamic Test Data:** Unique emails per run via Gmail plus-aliasing
+- **Video Recording:** Full headed-mode execution captured automatically
+- **CSV Export:** Self statement table data exported to timestamped CSV files
+- **Dual Test Suites:** Full regression suite + quick smoke test for fast validation
 
 ---
 
-## Quick Links
+## Assignment 4 — Playwright Practice Suite
 
-- [Assignment 5 Details](Assignments/Assignment%205/README.md) — Full project documentation
-- [License](LICENSE)
+### Tech Stack
+
+- **Framework:** Playwright Test Runner
+- **Language:** TypeScript
+- **Design Pattern:** Page Object Model (POM)
+
+### What We Do
+
+Practice test suite covering core UI automation patterns, selectors, and test structure fundamentals for the DMoney Portal application.
+
+### Key Features
+
+- Basic navigation and element interaction patterns
+- Selector strategies and locator patterns
+- Test isolation and cleanup patterns
+- HTML report generation with diagrams
 
 ---
 
-## License
+## Assignment 3 — Basic CRUD Automation
 
-[MIT](LICENSE) — Individual project terms may apply.
+### Tech Stack
+
+- **Framework:** Custom test framework
+- **Language:** TypeScript/JavaScript
+
+### What We Do
+
+Basic CRUD (Create, Read, Update, Delete) automation tests demonstrating fundamental database and API operations.
+
+### Key Features
+
+- Create operations
+- Read/Retrieve operations
+- Update modifications
+- Delete removals
 
 ---
 
-## Contact
+## Assignment 2 — Mocha Test Suite
 
-**Author:** aonontojahan  
-**Portfolio:** https://aonontojahan.vercel.app
+### Tech Stack
+
+- **Framework:** Mocha + Chai
+- **Language:** JavaScript
+
+### What We Do
+
+Mocha-based test suite for learning BDD-style test writing, assertions, and test organization patterns.
+
+### Key Features
+
+- Describe/It block structure
+- Chai assertions (expect, assert, should)
+- Before/After hooks
+- Test organization by describe blocks
+
+---
+
+*Below: no quicklinks*
