@@ -75,5 +75,36 @@ Full browser-based end-to-end automation of the DMoney Portal: registration → 
 
 ---
 
+## My Perspective — What I Learned & What I Can Manage
+
+Working through Assignments 2 → 3 → 4 → 5 has taken me from basic API requests to a complete, browser-level automation suite. Here's what this journey has taught me and what I'm now confident handling:
+
+### What I Learned
+
+- **API-first testing:** I started with Postman/Newman and Mocha/Chai to validate DMoney's REST API — learning JWT token chaining, OTP verification, role-based access control (Admin → SYSTEM → Agent → Customer → Merchant), and negative/edge-case validation (wrong passwords, invalid amounts, self-transfers).
+- **Database fundamentals:** Assignment 4 gave me hands-on experience with Node.js, Sequelize ORM, MySQL schema design, one-to-many relationships, role-based access control, and structured error handling — the foundation that supports the APIs I test today.
+- **Playwright E2E automation:** Assignment 5 brought everything to the browser. I learned to build Page Object Models, automate full user flows in headed mode, record videos for debugging, generate self-statement CSV reports, and integrate Gmail IMAP to read real OTPs without manual intervention.
+- **Test organization:** I now know how to split coverage into regression suites (full flow + negative cases) and smoke suites (happy path only), document everything in Google Sheets with test case IDs (TC-01 to TC-21, SMK-01 to SMK-06), and keep CI-ready artifacts (HTML reports, screenshots, videos).
+
+### What I Can Manage Now
+
+- **Playwright test case automation:** Build and run end-to-end UI test suites from scratch — page objects, selectors, waits, assertions, and CI-ready reports.
+- **Real-world OTP & email flows:** Automate Gmail IMAP polling to capture 4-digit OTPs and password reset links in real time, so tests don't get stuck waiting for manual email entry.
+- **Dynamic test data:** Generate unique emails per run using Gmail plus-aliasing and create test users without collisions.
+- **Negative & boundary testing:** Design tests that prove the system rejects bad inputs — over-balance deposits, inactive logins, old passwords, invalid amounts — with the correct HTTP status codes and UI messages.
+- **CI-friendly test artifacts:** Produce HTML reports, video recordings, screenshots, and CSV exports that a pipeline can consume without manual steps.
+- **Full SDET workflow:** Move from API testing (Postman/Newman) → code-based integration (Mocha/Chai) → database testing (Sequelize/MySQL) → complete UI automation (Playwright/TypeScript) across the same application under test.
+
+---
+
+## Quick Links
+
+- [Assignment 5](Assignments/Assignment%205/README.md)
+- [Assignment 4](Assignments/Assignment%204/README.md)
+- [Assignment 3](Assignments/Assignment%203/README.md)
+- [Assignment 2](Assignments/Assignment%202/README.md)
+
+---
+
 **Author:** [aonontojahan](https://aonontojahan.vercel.app)  
 **© 2026 aonontojahan.vercel.app**
