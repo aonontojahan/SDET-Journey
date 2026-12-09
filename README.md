@@ -7,7 +7,7 @@
 ![Page Object Model](https://img.shields.io/badge/Page%20Object%20Model-Pattern-blue?style=for-the-badge)
 ![Gmail IMAP](https://img.shields.io/badge/Gmail%20IMAP-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
 ![CSV Processing](https://img.shields.io/badge/CSV%20Processing-4285F4?style=for-the-badge)
-![Mermaid](https://img.shields.io/badge/Mermaid-Diagram-6B5B95?style=for-the-badge)
+
 
 ---
 
