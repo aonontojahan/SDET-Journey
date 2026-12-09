@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Playwright generated output
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Generated self-statement exports (sample file kept via negation below)
+self_statement_*.csv
+!sample_self_statement.csv
+
+# Logs & temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE & editor files
+.vscode/
+.idea/
+
+# Claude tooling
+.claude
+.kilo
