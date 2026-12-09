@@ -2,12 +2,12 @@
 
 ## Technologies Used
 
-- **Playwright** — End-to-end UI automation framework
-- **TypeScript** — Typed JavaScript for scalable test maintenance
-- **Page Object Model (POM)** — Design pattern for reusable test components
-- **Gmail IMAP** — OTP polling and password reset link extraction
-- **CSV Processing** — Self statement export and parsing
-- **Mermaid** — Diagram generation for workflow visualization
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Page Object Model](https://img.shields.io/badge/Page%20Object%20Model-Pattern-blue?style=for-the-badge)
+![Gmail IMAP](https://img.shields.io/badge/Gmail%20IMAP-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
+![CSV Processing](https://img.shields.io/badge/CSV%20Processing-4285F4?style=for-the-badge)
+![Mermaid](https://img.shields.io/badge/Mermaid-Diagram-6B5B95?style=for-the-badge)
 
 ---
 
@@ -27,12 +27,13 @@ The primary project is **Assignment 5**, a comprehensive **Playwright E2E UI Aut
 
 ### Tech Stack
 
-- **Framework:** Playwright Test Runner
-- **Language:** TypeScript
-- **Design Pattern:** Page Object Model (POM)
-- **Utilities:** Gmail IMAP (imap-simple + mailparser), CSV helper, test data generator
-- **Reporter:** HTML Reporter with video recording
-- **Execution:** Headed mode with video capture
+![Playwright Test Runner](https://img.shields.io/badge/Framework-Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Page Object Model](https://img.shields.io/badge/Pattern-POM-blue?style=flat-square)
+![Gmail IMAP](https://img.shields.io/badge/Utilities-Gmail%20IMAP-EA4335?style=flat-square&logo=gmail&logoColor=white)
+![CSV Processing](https://img.shields.io/badge/Utilities-CSV%20Export-4285F4?style=flat-square)
+![HTML Reporter](https://img.shields.io/badge/Reporter-HTML-555555?style=flat-square)
+![Headed Mode](https://img.shields.io/badge/Execution-Headed-green?style=flat-square)
 
 ### What We Do
 
@@ -73,9 +74,9 @@ This assignment delivers a complete end-to-end test automation suite for the DMo
 
 ### Tech Stack
 
-- **Framework:** Playwright Test Runner
-- **Language:** TypeScript
-- **Design Pattern:** Page Object Model (POM)
+![Playwright](https://img.shields.io/badge/Framework-Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Page Object Model](https://img.shields.io/badge/Pattern-POM-blue?style=flat-square)
 
 ### What We Do
 
@@ -94,8 +95,8 @@ Practice test suite covering core UI automation patterns, selectors, and test st
 
 ### Tech Stack
 
-- **Framework:** Custom test framework
-- **Language:** TypeScript/JavaScript
+![Custom Framework](https://img.shields.io/badge/Framework-Custom-gray?style=flat-square)
+![TypeScript/JavaScript](https://img.shields.io/badge/Language-TypeScript%2FJS-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
 ### What We Do
 
@@ -114,8 +115,9 @@ Basic CRUD (Create, Read, Update, Delete) automation tests demonstrating fundame
 
 ### Tech Stack
 
-- **Framework:** Mocha + Chai
-- **Language:** JavaScript
+![Mocha](https://img.shields.io/badge/Framework-Mocha-8D6748?style=flat-square&logo=mocha&logoColor=white)
+![Chai](https://img.shields.io/badge/Assertion-Chai-A30701?style=flat-square&logo=chai&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white)
 
 ### What We Do
 
@@ -129,5 +131,3 @@ Mocha-based test suite for learning BDD-style test writing, assertions, and test
 - Test organization by describe blocks
 
 ---
-
-*Below: no quicklinks*
