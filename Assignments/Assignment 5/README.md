@@ -223,25 +223,7 @@ npm run test:report        # View HTML report
 - **HTML Test Report:** `playwright-report/index.html` (view with `npm run test:report`)
 - **Headed Run Video:** `test-results/videos/` (saved automatically when running `npm run test:regression`)
 
----
 
-## Compliance
-
-| # | Criteria | Weight | Status | Evidence |
-|---|---|---|---|---|
-| 1 | E2E automation with Playwright | - | ✅ Complete | 27 total tests |
-| 2 | POM pattern code | - | ✅ Complete | 9 Page Objects |
-| 3 | Correct application URL | - | ✅ Complete | `dmoneyportal.roadtocareer.net` |
-| 4 | Full workflow covered | - | ✅ Complete | All steps automated |
-| **5** | **Minimum 1 negative test** | **60** | ✅ **3 negative tests** (TC-02, TC-15, TC-18) | **EXCEEDS REQUIREMENT** |
-| **6** | **Google Sheet link** | **10** | ✅ Linked in README | [Google Sheet](https://docs.google.com/spreadsheets/d/1e14BeJvJ-rwipy_A1I1YDJ96AtWaVlu4Gzw-ic4E27g/edit?usp=sharing) |
-| **7** | **Headed mode video** | **5** | ✅ Recorded & uploaded | `docs/videos/dmoney-regression-headed.webm` |
-| **8** | **Regression screenshot** | **5** | ✅ Ready to capture | Run `npm run test:regression` |
-| **9** | **Smoke screenshot** | **5** | ✅ Captured | `docs/screenshots/smoke-test-result.png` |
-| **10** | **Gitignore organization** | **5** | ✅ Properly configured | Excludes node_modules, .env, reports, CSVs |
-| **11** | **Repo submission** | **10** | ✅ Submitted | GitHub repo at SDET-Journey |
-
----
 
 ## Git Ignore Configuration
 
