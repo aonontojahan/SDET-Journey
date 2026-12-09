@@ -32,5 +32,5 @@ The primary project is **Assignment 5**, a comprehensive **Playwright E2E UI Aut
 
 ---
 
-**Author:** aonontojahan  
+**Author:** [aonontojahan](https://aonontojahan.vercel.app)  
 **© 2026 aonontojahan.vercel.app**
