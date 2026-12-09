@@ -137,7 +137,8 @@ Runs only positive happy-path tests (`SMK-01` to `SMK-06`): Agent registration â
 
 ## Headed Execution Demo Video
 
-- **Full Automation Video (Headed Mode):** [`docs/videos/dmoney-regression-headed.webm`](docs/videos/dmoney-regression-headed.webm)
+- **Full Automation Video (Headed Mode):** 
+https://drive.google.com/file/d/1-VhS3vkNq-V61Bocp2rmjt0o1mxcUhzB/view?usp=sharing
 
 ---
 
