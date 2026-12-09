@@ -16,7 +16,6 @@ End-to-end UI test automation suite for the **DMoney Portal** (`https://dmoneypo
 - [Prerequisites & Setup](#prerequisites--setup)
 - [How to Run Tests](#how-to-run-tests)
 - [Generated Outputs](#generated-outputs)
-- [Compliance](#compliance)
 
 ---
 
@@ -145,8 +144,6 @@ https://drive.google.com/file/d/1-VhS3vkNq-V61Bocp2rmjt0o1mxcUhzB/view?usp=shari
 ## Regression Test Result
 
 ![Regression Test Result](docs/screenshots/regression-test-result.png)
-
-> **Note:** The regression test result screenshot will be generated after running `npm run test:regression`. Run the regression suite to capture the latest test result.
 
 ---
 
